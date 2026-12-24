@@ -17,14 +17,10 @@ Projeto de portfólio em Python e dados. Da coleta na API ao painel, passando po
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
 ![OpenF1](https://img.shields.io/badge/dados-OpenF1-E10600)
 ![testes](https://img.shields.io/badge/testes-36%20passando-0A9EDC?logo=pytest&logoColor=white)
-[![CI](https://github.com/LuanCHR/f1-estrategia/actions/workflows/tests.yml/badge.svg)](https://github.com/LuanCHR/f1-estrategia/actions)
+[![CI](https://github.com/LuanCHR/f1-estrategias/actions/workflows/tests.yml/badge.svg)](https://github.com/LuanCHR/f1-estrategias/actions)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 </div>
-
-![Corrida: pódio e resultado](docs/screenshots/corrida.png)
-
-*A tela da corrida: nome do Grande Prêmio, pódio e resultado completo no formato da tabela oficial.*
 
 ## Sumário
 
@@ -63,33 +59,13 @@ O que aprendi e pratiquei aqui: consumir uma API com limites de uso, normalizar 
 
 Cabeçalho com o nome do Grande Prêmio, o traçado da pista e a bandeira do país; pódio com 2º, 1º e 3º; resultado completo (posição, número, piloto, equipe, voltas, tempo ou diferença e pontos), com a volta mais rápida marcada. Abaixo, as análises de estratégia.
 
-![Estratégia de pneus](docs/screenshots/estrategia.png)
-
-*Cada barra é um stint, com a cor do composto e o número de voltas. A faixa escura é o safety car.*
-
-![Da largada à chegada](docs/screenshots/largada.png)
-
-*Cada linha liga a posição de largada à de chegada, na cor da equipe. As linhas grossas são de quem ganhou ou perdeu três posições ou mais.*
-
-![Quem foi mais rápido](docs/screenshots/ritmo.png)
-
-*Diferença de ritmo para o piloto mais rápido, calculada com a mediana das voltas limpas.*
-
-![Desgaste dos pneus](docs/screenshots/pneus.png)
-
-![Posição volta a volta e undercuts](docs/screenshots/posicoes.png)
-
 ### Temporada
 
 O líder do campeonato, ou o piloto que você escolher, com pontos, vitórias, pódios, abandonos e chegada média; pontos acumulados rodada a rodada; comparação lado a lado entre dois pilotos, com quem está melhor em cada métrica; corrida a corrida e classificação.
 
-![Temporada](docs/screenshots/temporada.png)
-
 ### Equipes
 
 Líder dos construtores com o logo, pontos acumulados por equipe e a classificação com os pilotos de cada uma.
-
-![Equipes](docs/screenshots/equipes.png)
 
 ## Como funciona
 
@@ -107,8 +83,8 @@ OpenF1 ou FastF1 ──► f1/collect.py ──► data/f1.db (SQLite) ──►
 Requer **Python 3.11 ou superior**.
 
 ```bash
-git clone https://github.com/LuanCHR/f1-estrategia.git
-cd f1-estrategia
+git clone https://github.com/LuanCHR/f1-estrategias.git
+cd f1-estrategias
 python -m venv .venv
 source .venv/bin/activate        # Windows (PowerShell): .venv\Scripts\activate
 pip install -r requirements.txt
@@ -184,7 +160,7 @@ A cada push e pull request, o GitHub Actions roda a suíte em Python 3.11, 3.12 
 ## Estrutura do projeto
 
 ```
-f1-estrategia/
+f1-estrategias/
 ├── f1/
 │   ├── collect.py          # Linha de comando de coleta e normalização da FastF1
 │   ├── openf1.py           # Coleta pela API OpenF1
