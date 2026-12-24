@@ -1,0 +1,237 @@
+/* f1 · estratégia: identidade visual do painel
+ *
+ * Inspirada no visual do site oficial da F1: fundo azul-grafite quase preto, texto branco,
+ * vermelho como cor da marca, títulos em caixa alta e blocos inclinados. Não uso o logotipo
+ * nem as fontes da F1 (que são proprietárias): a tipografia é a Titillium Web (licença OFL,
+ * em static/fonts). As cores dos pneus ficam só nos gráficos.
+ */
+
+@font-face { font-family: "Titillium Web"; font-weight: 400; font-display: swap;
+  src: url("/app/static/fonts/titillium-web-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Titillium Web"; font-weight: 600; font-display: swap;
+  src: url("/app/static/fonts/titillium-web-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Titillium Web"; font-weight: 700; font-display: swap;
+  src: url("/app/static/fonts/titillium-web-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Titillium Web"; font-weight: 900; font-display: swap;
+  src: url("/app/static/fonts/titillium-web-latin-900-normal.woff2") format("woff2"); }
+
+/* tipografia da F1: os arquivos ficam só no seu computador; sem eles, o navegador usa a Titillium Web */
+@font-face { font-family: "Formula1"; font-weight: 400; font-display: swap;
+  src: url("/app/static/fonts/Formula1-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Formula1"; font-weight: 700 900; font-display: swap;
+  src: url("/app/static/fonts/Formula1-Bold.woff2") format("woff2"); }
+
+:root {
+  --bg: #15151e;
+  --panel: #1f1f27;
+  --chip: #38383f;
+  --ink: #ffffff;
+  --muted: #949498;
+  --red: #e10600;
+  --ui: "Formula1", "Titillium Web", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html, body, .stApp, .stApp button, .stApp input, .stApp textarea, .stApp label, .stApp p,
+.stApp [data-baseweb] { font-family: var(--ui) !important; }
+
+[data-testid="stHeader"] { background: var(--bg); }
+[data-testid="stMainBlockContainer"] { max-width: 1120px; padding: 4rem 1.5rem 5rem; }
+
+/* faixa do topo: blocos inclinados em vermelho e a legenda do painel */
+.stApp .topbar { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.4rem; }
+.topbar .slashes { display: flex; gap: 6px; }
+.topbar .slashes i { display: block; width: 14px; height: 30px; background: var(--red); transform: skewX(-24deg); }
+.topbar .slashes i:nth-child(2) { opacity: 0.6; }
+.topbar .slashes i:nth-child(3) { opacity: 0.3; }
+.topbar .name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); }
+.topbar .chip {
+  margin-left: auto; padding: 0.3rem 0.8rem; border-radius: 999px;
+  background: var(--chip); font-size: 0.85rem; font-weight: 700; color: var(--ink);
+}
+
+/* abertura: cartão com fundo vermelho que escurece, como a matéria de destaque do site */
+.stApp .hero {
+  margin: 0 0 1rem;
+  padding: 2.4rem 2.2rem 2rem;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #b80500 0%, #5e0f12 45%, #1f1f27 100%);
+}
+.stApp h1.race {
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.stApp .intro { margin: 0.9rem 0 0; max-width: 44rem; font-size: 1.12rem; line-height: 1.5; color: #f1d9d8; }
+.stApp .intro b { color: var(--ink); font-weight: 700; }
+
+/* títulos de seção em caixa alta, com o bloco inclinado vermelho */
+.stApp h2.part {
+  margin: 3.6rem 0 0.5rem;
+  padding: 0 0 0 1.1rem;
+  position: relative;
+  font-weight: 900;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.stApp h2.part::before {
+  content: ""; position: absolute; left: 0; top: 0.12em; width: 0.42rem; height: 1.15em;
+  background: var(--red); transform: skewX(-24deg);
+}
+
+/* pódio */
+.stApp .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0 0 0.9rem; }
+.podium-card {
+  display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 10px;
+  background: var(--panel); border-left: 6px solid var(--team);
+}
+.podium-card .place { font-size: 3.4rem; font-weight: 900; line-height: 1; color: var(--team); }
+.podium-card .who { display: flex; flex-direction: column; min-width: 0; }
+.podium-card .who b { font-size: 1.2rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.podium-card .who span { font-size: 0.95rem; color: var(--muted); }
+.podium-card .who .from { margin-top: 0.25rem; font-size: 0.88rem; }
+
+/* três destaques */
+.stApp .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0; }
+.tile { padding: 1rem 1.2rem 1.1rem; border-radius: 10px; background: var(--panel); border-top: 3px solid var(--team); }
+.tile .tile-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.tile b { display: block; margin: 0.35rem 0 0.2rem; font-size: 1.45rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.tile .tile-note { display: block; font-size: 0.95rem; color: var(--muted); }
+
+/* pneus */
+.stApp .discs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.9rem; margin: 0.6rem 0 0; }
+.disc-card { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 10px; background: var(--panel); }
+.disc { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 0.7rem solid var(--tyre); background: #0c0c11; box-shadow: inset 0 0 0 3px #0c0c11; }
+.disc-card b { display: block; font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+.disc-card .loss { display: block; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.disc-card .from { display: block; font-size: 0.88rem; color: var(--muted); }
+
+.stApp .reading { margin: 0.6rem 0 0; max-width: 42rem; font-size: 1.04rem; line-height: 1.5; color: var(--muted); }
+.stApp .reading b { color: var(--ink); font-weight: 700; }
+
+.stApp .attempts { margin: 1rem 0 0; padding: 0; list-style: none; max-width: 48rem; }
+.attempts li { padding: 0.75rem 0; border-top: 1px solid var(--chip); font-size: 1.04rem; line-height: 1.4; color: var(--muted); }
+.attempts li b { color: var(--ink); font-weight: 700; }
+.attempts li .verdict {
+  float: right; margin-left: 1rem; padding: 0.1rem 0.7rem; border-radius: 999px;
+  background: var(--chip); font-size: 0.85rem; font-weight: 700; color: var(--ink);
+}
+
+.stApp .foot { margin: 4rem 0 0; max-width: 48rem; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 760px) {
+  [data-testid="stMainBlockContainer"] { padding: 4.2rem 1rem 4rem; }
+  .stApp .hero { padding: 1.6rem 1.2rem; }
+  .stApp h2.part { margin-top: 3rem; font-size: 1.45rem; }
+  .attempts li .verdict { float: none; display: inline-block; margin: 0.4rem 0 0; }
+  .stApp .podium, .stApp .tiles { grid-template-columns: 1fr; }
+  .topbar .chip { display: none; }
+}
+
+/* cabeçalho da corrida: nome à esquerda, bandeira do país à direita */
+.stApp .race-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin: 0 0 1rem;
+  padding: 1.8rem 2.2rem; border-radius: 10px;
+  background: linear-gradient(120deg, #b80500 0%, #5e0f12 45%, #1f1f27 100%);
+}
+.race-head .flag-box { flex: none; padding: 4px; border-radius: 6px; background: rgba(255,255,255,.14); }
+.race-head .flag { display: block; width: clamp(72px, 12vw, 132px); height: auto; border-radius: 3px; }
+
+/* emblema da equipe */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem;
+  border-radius: 50%; background: var(--team); color: #fff; font-weight: 900; font-size: 1rem;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.28);
+}
+.badge.small { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; }
+.badge.big { width: 3.4rem; height: 3.4rem; font-size: 1.7rem; }
+.badge.has-logo { background: #fff; box-shadow: none; }
+.badge img { width: 72%; height: 72%; object-fit: contain; }
+
+/* pódio: 2º, 1º e 3º lado a lado, o 1º mais alto */
+.stApp .podium-row { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 0.9rem; align-items: end; margin: 0 0 0.5rem; }
+.step {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 1.1rem 0.8rem 1.2rem; border-radius: 10px; background: var(--panel); border-top: 4px solid var(--team);
+}
+.step-1 { padding-top: 1.6rem; padding-bottom: 1.6rem; background: linear-gradient(180deg, #2c2c35, var(--panel)); }
+.step .avatar { width: 4.6rem; height: 4.6rem; }
+.step-1 .avatar { width: 6rem; height: 6rem; }
+.step .first { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+.step .last { margin: 0 0 0.6rem; font-size: 1.3rem; font-weight: 900; line-height: 1.1; text-transform: uppercase; color: var(--ink); }
+.step-1 .last { font-size: 1.7rem; }
+.step .team { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.step .place { margin-top: 0.4rem; font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--team); }
+.step-1 .place { font-size: 3.4rem; }
+
+/* tabela de resultados, como a da página oficial */
+.table-wrap { overflow-x: auto; margin: 0.5rem 0 0; }
+table.results { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+table.results th {
+  padding: 0.7rem 0.8rem; text-align: left; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--muted); border-bottom: 2px solid #6a6a70;
+}
+table.results td { padding: 0.8rem; border-bottom: 1px solid #38383F; font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.results .r { text-align: right; }
+table.results tr.pick td { background: rgba(225,6,0,.12); }
+.results .who { display: inline-flex; align-items: center; gap: 0.6rem; }
+.results .dot { width: 0.35rem; height: 1.25rem; border-radius: 2px; background: var(--team); }
+
+/* temporada */
+.stApp .champ {
+  display: flex; align-items: center; gap: 1.6rem; margin: 0 0 1rem; padding: 1.8rem 2.2rem; border-radius: 10px;
+  background: linear-gradient(120deg, var(--team) 0%, #1f1f27 85%);
+}
+.champ .avatar { width: 6.5rem; height: 6.5rem; flex: none; }
+.champ .label { display: block; font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,.85); }
+.champ h1.race { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+.champ .sub { margin: 0.5rem 0 0; display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; color: #fff; }
+.stApp .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem; margin: 0 0 0.9rem; }
+.stat { padding: 0.9rem 1.1rem; border-radius: 10px; background: var(--panel); border-top: 3px solid var(--team); }
+.stat span { display: block; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.stat b { display: block; margin-top: 0.15rem; font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .stApp .race-head, .stApp .champ { padding: 1.3rem 1.2rem; }
+  .stApp .podium-row { grid-template-columns: 1fr; }
+  .step-1 { order: -1; }
+  .step .avatar, .step-1 .avatar { width: 4rem; height: 4rem; }
+}
+
+.badge.huge { width: 5.4rem; height: 5.4rem; font-size: 2.6rem; }
+.step .badge.huge { width: 6rem; height: 6rem; }
+.step .first { display: inline-flex; align-items: center; gap: 0.4rem; }
+.flag { height: 0.95em; width: auto; border-radius: 2px; vertical-align: -0.1em; }
+.results .flag, .champ .flag { height: 1em; }
+.champ .badge { flex: none; }
+
+
+/* a tipografia vale para todo o texto, menos para os ícones do Streamlit */
+.stApp :is(h1, h2, h3, p, b, td, th, li, label, button, div, span):not([data-testid="stIconMaterial"]):not([class*="material"]) {
+  font-family: var(--ui);
+}
+
+/* foto redonda do piloto com o emblema da equipe no canto */
+.portrait { position: relative; display: inline-block; flex: none; border-radius: 50%; background: var(--team); }
+.portrait img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.portrait.mid { width: 6rem; height: 6rem; }
+.portrait.big { width: 8rem; height: 8rem; }
+.portrait.tiny { width: 1.9rem; height: 1.9rem; }
+.portrait .badge.corner { position: absolute; right: -0.25rem; bottom: -0.25rem; width: 36%; height: 36%; min-width: 1.2rem; min-height: 1.2rem; box-shadow: 0 0 0 2px var(--panel); }
+.portrait.tiny .badge.corner { display: none; }
+.step .portrait { margin-bottom: 0.9rem; }
+
+.race-head .head-art { display: flex; align-items: center; gap: 1.4rem; flex: none; }
+.race-head .track { width: clamp(110px, 16vw, 190px); height: auto; }
+.track-mini { width: 2.6rem; height: auto; }
+@media (max-width: 760px) { .race-head .track { display: none; } }
+.stApp .race-head h1.race { font-size: clamp(1.9rem, 4.2vw, 3.2rem); }
+.step .num { margin-top: 0.5rem; padding: 0.1rem 0.7rem; border-radius: 999px; background: var(--chip); font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.results .fl { margin-left: 0.7rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #8b2fc9; font-size: 0.78rem; font-weight: 700; color: #fff; }
+.results td.better { color: #fff; box-shadow: inset 0 -3px 0 var(--team); }

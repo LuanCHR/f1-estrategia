@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+cache/
+*.pyc
+
+# arquivos com licença própria: ficam só no seu computador
+dashboard/static/fonts/Formula1-*
+dashboard/static/teams/*
+!dashboard/static/teams/.gitkeep
+dashboard/static/drivers/*
+!dashboard/static/drivers/.gitkeep
+dashboard/static/circuits/*
+!dashboard/static/circuits/.gitkeep
