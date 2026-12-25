@@ -22,6 +22,10 @@ Projeto de portfólio em Python e dados. Da coleta na API ao painel, passando po
 
 </div>
 
+![Corrida: pódio e resultado](docs/screenshots/corrida.png)
+
+*A tela da corrida: nome do Grande Prêmio, pódio e resultado completo no formato da tabela oficial.*
+
 ## Sumário
 
 - [Sobre o projeto](#sobre-o-projeto)
@@ -59,13 +63,33 @@ O que aprendi e pratiquei aqui: consumir uma API com limites de uso, normalizar 
 
 Cabeçalho com o nome do Grande Prêmio, o traçado da pista e a bandeira do país; pódio com 2º, 1º e 3º; resultado completo (posição, número, piloto, equipe, voltas, tempo ou diferença e pontos), com a volta mais rápida marcada. Abaixo, as análises de estratégia.
 
+![Estratégia de pneus](docs/screenshots/estrategia.png)
+
+*Cada barra é um stint, com a cor do composto e o número de voltas. A faixa escura é o safety car.*
+
+![Da largada à chegada](docs/screenshots/largada.png)
+
+*Cada linha liga a posição de largada à de chegada, na cor da equipe. As linhas grossas são de quem ganhou ou perdeu três posições ou mais.*
+
+![Quem foi mais rápido](docs/screenshots/ritmo.png)
+
+*Diferença de ritmo para o piloto mais rápido, calculada com a mediana das voltas limpas.*
+
+![Desgaste dos pneus](docs/screenshots/pneus.png)
+
+![Posição volta a volta e undercuts](docs/screenshots/posicoes.png)
+
 ### Temporada
 
 O líder do campeonato, ou o piloto que você escolher, com pontos, vitórias, pódios, abandonos e chegada média; pontos acumulados rodada a rodada; comparação lado a lado entre dois pilotos, com quem está melhor em cada métrica; corrida a corrida e classificação.
 
+![Temporada](docs/screenshots/temporada.png)
+
 ### Equipes
 
 Líder dos construtores com o logo, pontos acumulados por equipe e a classificação com os pilotos de cada uma.
+
+![Equipes](docs/screenshots/equipes.png)
 
 ## Como funciona
 
