@@ -17,7 +17,7 @@ Projeto de portfólio em Python e dados. Da coleta na API ao painel, passando po
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
 ![OpenF1](https://img.shields.io/badge/dados-OpenF1-E10600)
 ![testes](https://img.shields.io/badge/testes-36%20passando-0A9EDC?logo=pytest&logoColor=white)
-[![CI](https://github.com/LuanCHR/f1-estrategias/actions/workflows/tests.yml/badge.svg)](https://github.com/LuanCHR/f1-estrategias/actions)
+[![CI](https://github.com/LuanCHR/f1-estrategia/actions/workflows/tests.yml/badge.svg)](https://github.com/LuanCHR/f1-estrategia/actions)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 </div>
@@ -83,8 +83,8 @@ OpenF1 ou FastF1 ──► f1/collect.py ──► data/f1.db (SQLite) ──►
 Requer **Python 3.11 ou superior**.
 
 ```bash
-git clone https://github.com/LuanCHR/f1-estrategias.git
-cd f1-estrategias
+git clone https://github.com/LuanCHR/f1-estrategia.git
+cd f1-estrategia
 python -m venv .venv
 source .venv/bin/activate        # Windows (PowerShell): .venv\Scripts\activate
 pip install -r requirements.txt
@@ -160,7 +160,7 @@ A cada push e pull request, o GitHub Actions roda a suíte em Python 3.11, 3.12 
 ## Estrutura do projeto
 
 ```
-f1-estrategias/
+f1-estrategia/
 ├── f1/
 │   ├── collect.py          # Linha de comando de coleta e normalização da FastF1
 │   ├── openf1.py           # Coleta pela API OpenF1
